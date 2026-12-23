@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LEAGUE } from '../../config/league';
 import { ROUTES, editPlayerPath, playerPath } from '../../config/routes';
@@ -6,6 +7,7 @@ import { useDashboard } from '../../hooks/useDashboard';
 import styles from './AdminDashboard.module.css';
 
 const AdminDashboard = () => {
+  const [selectedCategoryId, setSelectedCategoryId] = useState('');
   const {
     players,
     categories,
@@ -27,6 +29,13 @@ const AdminDashboard = () => {
     handleDeleteCategory,
     handleLogout,
   } = useDashboard();
+
+  const activeCategoryId = categories.some((category) => category.id === selectedCategoryId)
+    ? selectedCategoryId
+    : '';
+  const visibleCategories = activeCategoryId
+    ? categories.filter((category) => category.id === activeCategoryId)
+    : categories;
 
   if (loading) {
     return (
@@ -208,12 +217,30 @@ const AdminDashboard = () => {
           </section>
 
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Categories</h2>
+            <div className={styles.categoryToolbar}>
+              <h2 className={styles.sectionTitle}>Categories</h2>
+              <select
+                className={styles.categorySelect}
+                aria-label="Choose category to display"
+                value={activeCategoryId}
+                onChange={(event) => setSelectedCategoryId(event.target.value)}
+                disabled={categories.length === 0}
+              >
+                <option value="">All categories</option>
+                {categories.map((category) => (
+                  <option key={category.id} value={category.id}>
+                    {category.name} ({category.players.length}/8)
+                  </option>
+                ))}
+              </select>
+            </div>
             {categories.length === 0 ? (
               <div className={styles.noCategories}>No categories yet</div>
             ) : (
-              <div className={styles.categoriesList}>
-                {categories.map((category) => (
+              <div
+                className={`${styles.categoriesList} ${activeCategoryId ? styles.singleCategory : ''}`}
+              >
+                {visibleCategories.map((category) => (
                   <CategoryCard
                     key={category.id}
                     category={category}

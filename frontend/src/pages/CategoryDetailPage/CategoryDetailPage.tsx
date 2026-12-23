@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import AddPlayerDialog from '../../components/categories/AddPlayerDialog';
 import { getCategoryById } from '../../services/categoryService';
 import { getPlayersByIds } from '../../services/playerService';
 import type { Category, Player } from '../../types';
@@ -42,6 +43,8 @@ const CategoryDetailPage = () => {
   const [players, setPlayers] = useState<Player[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [addSlot, setAddSlot] = useState<number | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -74,9 +77,11 @@ const CategoryDetailPage = () => {
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <div>
+        <div className={styles.heading}>
           <p className={styles.eyebrow}>PPL 2027 · Category roster</p>
-          <h1 className={styles.title}>{category?.name || 'Category'}</h1>
+          <h1 className={styles.title} title={category?.name}>
+            {category?.name || 'Category'}
+          </h1>
         </div>
         <Link to="/admin/dashboard" className={styles.linkButton}>
           Back to dashboard
@@ -90,36 +95,86 @@ const CategoryDetailPage = () => {
         </p>
       ) : (
         <>
-          <p className={styles.count}>{players.length}/8 players</p>
+          <div className={styles.rosterStatus}>
+            <p className={styles.count}>{category?.players.length ?? players.length}/8 players</p>
+            {success && (
+              <p className={styles.success} role="status">
+                {success}
+              </p>
+            )}
+          </div>
           {category && players.length < category.players.length && (
             <p className={styles.error}>Some assigned player records could not be found</p>
           )}
           <div className={styles.grid}>
-            {!players.length && (
-              <p className={styles.empty}>
-                No players assigned yet. Add players from the dashboard to see their photos here.
-              </p>
-            )}
-            {players.map((player) => (
-              <article key={player.id} className={styles.playerCard}>
-                <Link to={`/admin/players/${player.id}`} aria-label={`View ${player.name}`}>
-                  <PlayerPhoto key={`${player.id}:${player.photoUrl}`} player={player} />
-                </Link>
-                <div className={styles.playerInfo}>
-                  <Link to={`/admin/players/${player.id}`} className={styles.playerName}>
-                    {player.name}
+            {Array.from({ length: 8 }, (_, slot) => {
+              const assignedId = category?.players[slot];
+              const player = players.find((entry) => entry.id === assignedId);
+              if (!player) {
+                return (
+                  <article
+                    key={`slot-${slot}`}
+                    className={`${styles.playerCard} ${styles.emptyCard}`}
+                    aria-label={`Slot ${slot + 1}: ${assignedId ? 'Player unavailable' : 'Empty'}`}
+                  >
+                    <span className={styles.slotNumber}>{String(slot + 1).padStart(2, '0')}</span>
+                    <span className={styles.emptyLabel}>
+                      {assignedId ? 'Player unavailable' : 'Empty slot'}
+                    </span>
+                    {!assignedId && (
+                      <button
+                        type="button"
+                        className={styles.addSlotButton}
+                        aria-label={`Add player to slot ${slot + 1}`}
+                        aria-haspopup="dialog"
+                        onClick={() => setAddSlot(slot)}
+                      >
+                        <span aria-hidden="true">+</span>
+                      </button>
+                    )}
+                  </article>
+                );
+              }
+              return (
+                <article key={player.id} className={styles.playerCard}>
+                  <Link
+                    to={`/admin/players/${player.id}`}
+                    aria-label={`View ${player.name}`}
+                    className={styles.photoLink}
+                  >
+                    <PlayerPhoto key={`${player.id}:${player.photoUrl}`} player={player} />
                   </Link>
-                  <div className={styles.playerMeta}>
-                    <span>Age {player.age}</span>
-                    <span>Jersey {player.tshirtSize}</span>
+                  <div className={styles.playerInfo}>
+                    <Link
+                      to={`/admin/players/${player.id}`}
+                      className={styles.playerName}
+                      title={player.name}
+                    >
+                      {player.name}
+                    </Link>
+                    <div className={styles.playerMeta}>
+                      <span>Age {player.age}</span>
+                      <span>Jersey {player.tshirtSize}</span>
+                    </div>
+                    <Link to={`/admin/players/${player.id}/edit`} className={styles.editLink}>
+                      Edit player / photo
+                    </Link>
                   </div>
-                  <Link to={`/admin/players/${player.id}/edit`} className={styles.editLink}>
-                    Edit player / photo
-                  </Link>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
+          {addSlot !== null && category && (
+            <AddPlayerDialog
+              category={category}
+              onClose={() => setAddSlot(null)}
+              onAdded={(updatedCategory, roster) => {
+                setCategory(updatedCategory);
+                setPlayers(roster);
+                setSuccess('Player added');
+              }}
+            />
+          )}
         </>
       )}
     </main>

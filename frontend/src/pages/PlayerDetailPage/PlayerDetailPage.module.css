@@ -1,100 +1,126 @@
 .page {
-  padding: 32px;
+  height: calc(100svh - 50px);
+  padding: 16px;
   display: flex;
   justify-content: center;
+  overflow: hidden;
 }
-
 .card {
   width: 100%;
-  max-width: 1200px;
-  background: #fff;
+  max-width: 1440px;
+  min-height: 0;
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
+  overflow: hidden;
 }
-
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
-
 .name {
   margin: 0;
-  font-size: 1.8rem;
+  font-size: clamp(20px, 3vw, 32px);
+  font-weight: 500;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-
 .actions {
   display: flex;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
-
 .linkButton,
 .primaryButton {
-  text-decoration: none;
-  padding: 10px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
   border-radius: 8px;
-  font-weight: 600;
-  border: 1px solid #dcdcdc;
-  color: #333;
-  background: #f7f7f7;
+  border: 1px solid var(--border);
+  color: var(--ink);
+  background: var(--page);
+  text-decoration: none;
+  font-size: 14px;
 }
-
 .primaryButton {
-  border: none;
-  background: #667eea;
-  color: #fff;
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
 }
-
 .content {
-  display: flex;
-  gap: 24px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
 }
-
 .photoWrapper {
-  flex: 1 1 80%;
-  max-width: 90%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f1f3f1;
 }
-
 .photo {
+  display: block;
   width: 100%;
-  height: auto;
-  border-radius: 16px;
-  object-fit: cover;
-  border: 2px solid #e8e8e8;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  height: 100%;
+  object-fit: contain;
 }
-
 .info {
-  flex: 1 1 260px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  min-width: 0;
 }
-
 .row {
   display: flex;
   justify-content: space-between;
-  background: #f8f9fb;
+  gap: 12px;
   padding: 12px;
+  border: 1px solid var(--border);
   border-radius: 8px;
-  font-size: 1rem;
+  font-size: 15px;
 }
-
 .row span {
-  color: #666;
+  color: var(--secondary);
 }
-
 @media (max-width: 640px) {
-  .content {
-    flex-direction: column;
+  .page {
+    padding: 12px;
   }
-  .photoWrapper {
-    max-width: 100%;
+  .card {
+    padding: 12px;
+    gap: 12px;
+  }
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+  .linkButton,
+  .primaryButton {
+    padding-inline: 12px;
+  }
+}
+@media (max-height: 480px) {
+  .page {
+    padding: 8px;
+  }
+  .card {
+    padding: 12px;
+    gap: 8px;
+  }
+  .content {
+    grid-template-columns: minmax(0, 1fr) 180px;
+    grid-template-rows: minmax(0, 1fr);
   }
 }

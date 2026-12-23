@@ -47,11 +47,14 @@ const changePlayers = async (categoryId: string, playerId: string, add: boolean)
   const players = add
     ? [...category.players, playerId]
     : category.players.filter((id) => id !== playerId);
-  const { error } = await requireSupabase()
+  const { data, error } = await requireSupabase()
     .from('categories')
     .update({ player_ids: players })
-    .eq('id', categoryId);
+    .eq('id', categoryId)
+    .select('*')
+    .single();
   if (error) throw new Error(error.message);
+  return toCategory(data as CategoryRow);
 };
 
 export const addPlayerToCategory = (categoryId: string, playerId: string) =>

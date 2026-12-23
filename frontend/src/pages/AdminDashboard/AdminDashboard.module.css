@@ -4,6 +4,38 @@
   background-color: var(--page);
   padding-bottom: 32px;
 }
+.categoryToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.categoryToolbar .sectionTitle {
+  margin: 0;
+}
+.categorySelect {
+  min-width: 160px;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+.categoriesList.singleCategory {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 760px) {
+  .categorySelect {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
 .header {
   height: 64px;
   padding: 0 24px;

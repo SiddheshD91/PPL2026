@@ -42,7 +42,9 @@ const PlayerDetailPage = () => {
     <div className={styles.page}>
       <div className={styles.card}>
         <div className={styles.header}>
-          <h1 className={styles.name}>{player.name}</h1>
+          <h1 className={styles.name} title={player.name}>
+            {player.name}
+          </h1>
           <div className={styles.actions}>
             <Link to="/admin/dashboard" className={styles.linkButton}>
               Back
