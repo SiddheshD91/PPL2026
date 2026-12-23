@@ -97,6 +97,7 @@
   min-height: 0;
 }
 .playerCard {
+  position: relative;
   min-width: 0;
   min-height: 0;
   border: 1px solid var(--border);
@@ -105,6 +106,38 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+}
+.removeButton {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ead8d5;
+  border-radius: 8px;
+  background: #fffffff2;
+  color: #923b32;
+  font-size: 24px;
+  cursor: pointer;
+}
+.removeButton:hover:not(:disabled) {
+  background: #fdf1f0;
+}
+.removeButton:disabled,
+.addSlotButton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+@media (max-width: 700px), (max-height: 500px) {
+  .removeButton {
+    top: 4px;
+    left: 4px;
+    right: auto;
+  }
 }
 .photoLink {
   display: block;

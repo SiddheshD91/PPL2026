@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import AddPlayerDialog from '../../components/categories/AddPlayerDialog';
-import { getCategoryById } from '../../services/categoryService';
+import { getCategoryById, removePlayerFromCategory } from '../../services/categoryService';
 import { getPlayersByIds } from '../../services/playerService';
 import type { Category, Player } from '../../types';
 import styles from './CategoryDetailPage.module.css';
@@ -45,6 +45,36 @@ const CategoryDetailPage = () => {
   const [error, setError] = useState<string | null>(null);
   const [addSlot, setAddSlot] = useState<number | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [removingId, setRemovingId] = useState<string | null>(null);
+  const removingRef = useRef(false);
+
+  const handleRemovePlayer = async (playerId: string, name: string) => {
+    if (!category || removingRef.current) return;
+    if (
+      !window.confirm(
+        `Remove ${name} from ${category.name}? Their registration and photo will be kept.`,
+      )
+    )
+      return;
+    removingRef.current = true;
+    setRemovingId(playerId);
+    setActionError(null);
+    setSuccess(null);
+    try {
+      const updatedCategory = await removePlayerFromCategory(category.id, playerId);
+      setCategory(updatedCategory);
+      setPlayers((roster) =>
+        roster.filter((player) => updatedCategory.players.includes(player.id)),
+      );
+      setSuccess('Player removed from category');
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : 'Unable to remove player');
+    } finally {
+      removingRef.current = false;
+      setRemovingId(null);
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -103,6 +133,11 @@ const CategoryDetailPage = () => {
               </p>
             )}
           </div>
+          {actionError && (
+            <p className={styles.error} role="alert">
+              {actionError}
+            </p>
+          )}
           {category && players.length < category.players.length && (
             <p className={styles.error}>Some assigned player records could not be found</p>
           )}
@@ -121,12 +156,27 @@ const CategoryDetailPage = () => {
                     <span className={styles.emptyLabel}>
                       {assignedId ? 'Player unavailable' : 'Empty slot'}
                     </span>
+                    {assignedId && (
+                      <button
+                        type="button"
+                        className={styles.removeButton}
+                        title="Remove unavailable player from category"
+                        aria-label="Remove unavailable player from category"
+                        disabled={removingId !== null}
+                        onClick={() =>
+                          void handleRemovePlayer(assignedId, 'this unavailable player')
+                        }
+                      >
+                        {removingId === assignedId ? '...' : '×'}
+                      </button>
+                    )}
                     {!assignedId && (
                       <button
                         type="button"
                         className={styles.addSlotButton}
                         aria-label={`Add player to slot ${slot + 1}`}
                         aria-haspopup="dialog"
+                        disabled={removingId !== null}
                         onClick={() => setAddSlot(slot)}
                       >
                         <span aria-hidden="true">+</span>
@@ -137,6 +187,16 @@ const CategoryDetailPage = () => {
               }
               return (
                 <article key={player.id} className={styles.playerCard}>
+                  <button
+                    type="button"
+                    className={styles.removeButton}
+                    title={`Remove ${player.name} from category`}
+                    aria-label={`Remove ${player.name} from category`}
+                    disabled={removingId !== null}
+                    onClick={() => void handleRemovePlayer(player.id, player.name)}
+                  >
+                    {removingId === player.id ? '...' : '×'}
+                  </button>
                   <Link
                     to={`/admin/players/${player.id}`}
                     aria-label={`View ${player.name}`}
@@ -171,6 +231,7 @@ const CategoryDetailPage = () => {
               onAdded={(updatedCategory, roster) => {
                 setCategory(updatedCategory);
                 setPlayers(roster);
+                setActionError(null);
                 setSuccess('Player added');
               }}
             />
