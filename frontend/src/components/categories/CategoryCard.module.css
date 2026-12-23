@@ -1,0 +1,179 @@
+/* Guided by unslop, Damir Sokolovsky: https://github.com/heydamir/unslop (CC BY 4.0) */
+.addPlayerSearch {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  font: inherit;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+}
+.addPlayerOption:hover {
+  background: #f4f6f4;
+  border-color: #b9c7bc;
+}
+.linkButton,
+.addPlayerButton,
+.cancelAddButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 36px;
+  transition: background 160ms ease;
+}
+.linkButton:hover,
+.addPlayerButton:hover,
+.cancelAddButton:hover {
+  background: #f4f4f4;
+}
+.categoryCard {
+  background: white;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 0;
+}
+.categoryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.categoryName {
+  font-size: 18px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.categoryActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.playerCount {
+  font: 14px var(--mono);
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+.deleteCategoryButton,
+.removePlayerButton {
+  border: none;
+  background: transparent;
+  color: #923b32;
+  border-radius: 4px;
+  padding: 8px;
+  min-height: 36px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+.deleteCategoryButton:hover,
+.removePlayerButton:hover {
+  background: #fdf1f0;
+}
+.categoryPlayersList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.categoryPlayerItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  min-height: 56px;
+}
+.categoryPlayerThumbnail {
+  width: 36px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.categoryPlayerName {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.addPlayerSection {
+  margin-top: 12px;
+}
+.addPlayerButton {
+  width: 100%;
+  border-style: dashed;
+  color: var(--secondary);
+}
+.addPlayerForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.addPlayerResults {
+  max-height: 240px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.addPlayerOption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.addPlayerThumbnail {
+  width: 32px;
+  height: 36px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.noPlayersInCategory,
+.noResults {
+  padding: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+.maxPlayersReached {
+  padding: 12px;
+  background: #f4f4f4;
+  color: var(--secondary);
+  font-size: 13px;
+  text-align: center;
+  border-radius: 4px;
+}
+@media (max-width: 760px) {
+  .categoryCard {
+    padding: 12px;
+  }
+  .addPlayerSearch {
+    font-size: 16px;
+    min-height: 48px;
+  }
+  .linkButton,
+  .addPlayerButton,
+  .cancelAddButton,
+  .deleteCategoryButton,
+  .removePlayerButton {
+    min-height: 44px;
+  }
+}

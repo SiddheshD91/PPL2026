@@ -1,0 +1,10 @@
+/* Global app styles - most styling is done via CSS Modules */
+
+.created-by-badge {
+  background: var(--page);
+  color: var(--muted);
+  padding: 16px 24px;
+  text-align: center;
+  font-weight: 400;
+  font-size: 12px;
+}

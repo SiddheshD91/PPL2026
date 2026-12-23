@@ -1,0 +1,375 @@
+/* Guided by unslop, Damir Sokolovsky: https://github.com/heydamir/unslop (CC BY 4.0) */
+.container {
+  min-height: 100vh;
+  background-color: var(--page);
+  padding-bottom: 32px;
+}
+.header {
+  height: 64px;
+  padding: 0 24px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.wordmark {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.wordmark span {
+  font: 14px var(--mono);
+  color: var(--muted);
+  margin-left: 8px;
+}
+.headerContext {
+  font-size: 14px;
+  color: var(--secondary);
+  padding-left: 24px;
+  border-left: 1px solid var(--border);
+}
+.logoutButton {
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--secondary);
+  border-radius: 8px;
+  min-height: 36px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+}
+.overview {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.overviewDetails {
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.eyebrow {
+  font-size: 13px;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+.title {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.description {
+  color: var(--secondary);
+  font-size: 14px;
+  margin-top: 8px;
+}
+.scorecard {
+  display: flex;
+  gap: 24px;
+  flex-shrink: 0;
+}
+.scorecard div {
+  border-left: 1px solid var(--border);
+  padding-left: 20px;
+}
+.scorecard dt {
+  color: var(--secondary);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.scorecard dd {
+  font: 28px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.scorecard div:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+.content {
+  max-width: 1600px;
+  margin: auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.7fr) minmax(0, 1.5fr);
+  gap: 16px;
+  align-items: start;
+}
+.leftPanel,
+.rightPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.section {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+.sectionTitle {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.searchInput,
+.categoryInput {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  font: inherit;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+}
+.searchHint {
+  padding: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.searchResults {
+  margin-top: 16px;
+  max-height: 440px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.playerCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+.playerCard:hover {
+  background: #f4f6f4;
+  border-color: #b9c7bc;
+}
+.playerThumbnail {
+  width: 48px;
+  height: 56px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.playerInfo {
+  flex: 1;
+  min-width: 0;
+}
+.playerName {
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.playerDetails {
+  font: 12px var(--mono);
+  color: var(--muted);
+  margin-top: 4px;
+}
+.playerDetailCard {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.playerDetailPhoto {
+  width: 120px;
+  height: 152px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.playerDetailInfo {
+  flex: 1;
+  min-width: 160px;
+}
+.playerDetailInfo h3 {
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+.playerDetailInfo p {
+  color: var(--secondary);
+  font-size: 14px;
+  margin: 8px 0;
+}
+.playerDetailInfo strong {
+  font-weight: 500;
+}
+.playerDetailActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.linkButton,
+.primaryButton,
+.createButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 36px;
+  transition: background 160ms ease;
+}
+.primaryButton,
+.createButton {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+.primaryButton:hover,
+.createButton:hover {
+  background: var(--green-hover);
+}
+.linkButton:hover,
+.logoutButton:hover {
+  background: #f4f4f4;
+}
+.categoryForm {
+  display: flex;
+  gap: 12px;
+}
+.categoryInput {
+  flex: 1;
+}
+.createButton {
+  padding: 12px 20px;
+}
+.categoriesList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.noCategories,
+.noResults {
+  padding: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+.loading {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  color: var(--secondary);
+}
+.errorMessage,
+.successMessage {
+  margin: 20px 32px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.errorMessage {
+  background: #fdf1f0;
+  color: #923b32;
+}
+.successMessage {
+  background: #eef5ef;
+  color: var(--green);
+}
+@media (min-width: 1280px) {
+  .categoriesList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+  }
+}
+@media (max-width: 1080px) {
+  .overviewDetails {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .scorecard {
+    width: 100%;
+  }
+  .scorecard div {
+    flex: 1;
+  }
+  .content {
+    grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr);
+  }
+}
+@media (max-width: 760px) {
+  .header {
+    padding: 0 16px;
+    height: 64px;
+  }
+  .headerContext {
+    display: none;
+  }
+  .overview {
+    padding: 20px 16px;
+  }
+  .title {
+    font-size: 28px;
+  }
+  .scorecard {
+    gap: 12px;
+  }
+  .scorecard div {
+    padding-left: 12px;
+  }
+  .scorecard dd {
+    font-size: 24px;
+  }
+  .content {
+    grid-template-columns: 1fr;
+    padding: 0 16px;
+  }
+  .section {
+    padding: 16px;
+  }
+  .categoryForm {
+    flex-wrap: wrap;
+  }
+  .categoryInput {
+    flex-basis: 180px;
+  }
+  .searchInput,
+  .categoryInput {
+    font-size: 16px;
+    min-height: 48px;
+  }
+  .linkButton,
+  .primaryButton,
+  .createButton,
+  .logoutButton {
+    min-height: 44px;
+  }
+}
+@media (max-width: 760px) {
+  .scorecard dt {
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,223 +1,71 @@
-# Cricket League Auction Web Application
+# PPL 2027
 
-A production-ready web application for managing a local cricket league auction, built with React, TypeScript, Vite, and Firebase.
+Cricket league player registration and auction preparation, built with React, TypeScript, Vite and Supabase.
 
-## Features
+## Repository layout
 
-### Public Features
-- **Player Registration**: Public registration page where players can register with:
-  - Full name
-  - Profile photo upload
-  - T-shirt size selection
-  - Date of birth
-  - Automatic age calculation
-
-### Admin Features
-- **Secure Authentication**: Firebase Email/Password authentication
-- **Player Management**:
-  - Real-time player search by name
-  - View detailed player information (photo, DOB, age, t-shirt size)
-- **Category Management**:
-  - Create player categories (e.g., "A1 Batsman", "A1 All-Rounder")
-  - Add players to categories (maximum 8 players per category)
-  - Remove players from categories
-  - Delete categories
-  - View category player count
-
-## Tech Stack
-
-- **Frontend**: React 19 + TypeScript + Vite
-- **Styling**: CSS Modules
-- **Backend**: Firebase
-  - Firestore (Database)
-  - Authentication (Email/Password)
-  - Storage (Image uploads)
-- **Routing**: React Router DOM
-- **Hosting**: Firebase Hosting or GitHub Pages
-
-## Project Structure
-
-```
-PPL/
-├── src/
-│   ├── components/
-│   │   ├── AdminDashboard/       # Admin dashboard with player & category management
-│   │   ├── AdminLogin/            # Admin authentication page
-│   │   ├── PlayerRegistration/    # Public player registration form
-│   │   └── ProtectedRoute/        # Route protection component
-│   ├── config/
-│   │   └── firebase.ts           # Firebase configuration
-│   ├── services/
-│   │   ├── authService.ts        # Authentication service
-│   │   ├── playerService.ts      # Player CRUD operations
-│   │   └── categoryService.ts    # Category management
-│   ├── types/
-│   │   └── index.ts              # TypeScript type definitions
-│   ├── App.tsx                   # Main app component with routing
-│   └── main.tsx                  # Entry point
-├── firestore.rules               # Firestore security rules
-├── storage.rules                 # Firebase Storage security rules
-├── FIREBASE_SETUP.md            # Detailed Firebase setup instructions
-└── DEPLOYMENT.md                # Deployment guide
+```text
+frontend/
+  public/                 League artwork and static assets
+  src/
+    app/                  Routing and GitHub Pages redirects
+    pages/                Registration and admin screens
+    components/           Reusable UI, authentication guard and layout
+    hooks/                Dashboard and registration state/actions
+    services/             Supabase queries, auth and photo preparation
+    config/               Supabase client, routes and league identity
+    types/                Domain types
+    utils/                Shared helpers
+  .env                    Local Supabase configuration (ignored by Git)
+backend/
+  supabase/               Database schema and permission repair SQL
+  legacy/firebase/        Archived Firebase rules/setup
+docs/
+  DEPLOYMENT.md           Hosting and deployment instructions
+  legacy/                 Previous documentation retained for reference
 ```
 
-## Getting Started
+Supabase hosts the database, authentication and photo storage. There is no separate Python or Node backend process to start. Browser-side Supabase SDK calls belong in `frontend/src/services`; database SQL belongs in `backend/supabase`.
 
-### Prerequisites
+## Start locally
 
-- Node.js (v18 or higher)
-- npm or yarn
-- Firebase account
+From `PPL2026`, the repository root:
 
-### Installation
-
-1. **Clone or navigate to the project directory**:
-   ```bash
-   cd PPL
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Set up Firebase**:
-   - Follow the instructions in [FIREBASE_SETUP.md](./FIREBASE_SETUP.md)
-   - Create a `.env` file with your Firebase configuration (see `.env.example`)
-
-4. **Start the development server**:
-   ```bash
-   npm run dev
-   ```
-
-5. **Open your browser**:
-   - Navigate to `http://localhost:5173` (or the port shown in terminal)
-
-## Environment Variables
-
-Create a `.env` file in the root directory:
-
-```env
-VITE_FIREBASE_API_KEY=your_api_key_here
-VITE_FIREBASE_AUTH_DOMAIN=your_project_id.firebaseapp.com
-VITE_FIREBASE_PROJECT_ID=your_project_id
-VITE_FIREBASE_STORAGE_BUCKET=your_project_id.appspot.com
-VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
-VITE_FIREBASE_APP_ID=your_app_id
+```powershell
+npm run setup
+npm run dev
 ```
 
-## Available Scripts
+If dependencies are already installed, run only `npm run dev`. Existing dependencies and the local `.env` were moved into `frontend/` during the reorganization.
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run lint` - Run ESLint
+For a fresh checkout, copy `frontend/.env.example` to `frontend/.env` and enter the Supabase Project URL and publishable/anon key. Keep service-role secrets out of frontend code.
 
-## Security
+For a new Supabase project, run `backend/supabase/schema.sql` in the SQL Editor once. Existing configured projects do not need to rerun setup because of this folder change. If an existing project lacks table grants, use `backend/supabase/fix-permissions.sql`.
 
-### Firestore Rules
-- **Public**: Can create player documents (for registration)
-- **Admin only**: Can read, update, and delete players and manage categories
+Create admin credentials under Supabase Authentication → Users. Current policies allow every authenticated user to manage league data; keep public sign-ups disabled when only manually created admin accounts should exist.
 
-### Storage Rules
-- **Public**: Can upload images (max 5MB, image files only)
-- **Public**: Can read images
+## Commands
 
-### Authentication
-- Only authenticated admin users can access admin routes
-- Admin credentials must be created manually in Firebase Console
-
-## Data Models
-
-### Player
-```typescript
-{
-  id: string;
-  name: string;
-  photoUrl: string;
-  tshirtSize: 'XS' | 'S' | 'M' | 'L' | 'XL';
-  dob: string;
-  age: number;
-  createdAt: Date;
-}
+```powershell
+npm run dev
+npm run build
+npm run lint
+npm run preview
+npm run deploy
 ```
 
-### Category
-```typescript
-{
-  id: string;
-  name: string;
-  players: string[]; // Array of player IDs (max 8)
-  createdAt: Date;
-}
-```
+These commands forward to the frontend package. You can also run them inside `frontend/`.
 
-## Deployment
+## Pages
 
-See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed deployment instructions for:
-- Firebase Hosting (Recommended)
-- GitHub Pages
+- `/`: Public player registration
+- `/admin/login`: Admin sign in
+- `/admin/home`: League artwork and dashboard link
+- `/admin/dashboard`: Player search and category management
+- `/admin/categories/:categoryId`: Dynamic category roster with player photos
+- `/admin/players/:playerId`: Player details
+- `/admin/players/:playerId/edit`: Edit a player or photo
 
-## Usage Guide
+The existing GitHub Pages deployment prefix `/PPL2026/` is preserved. League branding is PPL 2027.
 
-### For Players (Public)
-1. Navigate to the home page
-2. Fill out the registration form:
-   - Enter full name
-   - Upload profile photo (max 5MB)
-   - Select t-shirt size
-   - Enter date of birth
-3. Click "Register"
-4. Wait for success confirmation
-
-### For Admins
-1. Navigate to `/admin/login`
-2. Enter admin credentials (created in Firebase Console)
-3. Access the dashboard at `/admin/dashboard`
-4. **Search Players**: Type in the search box to find players
-5. **View Player Details**: Click on a player from search results
-6. **Create Category**: Enter category name and click "Create"
-7. **Add Players to Category**: 
-   - Click "+ Add Player" in a category
-   - Search and select a player
-   - Maximum 8 players per category
-8. **Remove Players**: Click the "✕" button next to a player in a category
-9. **Delete Category**: Click the "🗑️" button in the category header
-
-## Troubleshooting
-
-### Common Issues
-
-**"Firebase: Error (auth/unauthorized-domain)"**
-- Add your domain to Firebase authorized domains (Authentication > Settings)
-
-**"Permission denied" errors**
-- Verify Firestore and Storage rules are published
-- Ensure you're logged in as admin for admin routes
-
-**Image upload fails**
-- Check file size is under 5MB
-- Ensure file is a valid image format
-- Verify Storage rules are published
-
-**Routes return 404**
-- For GitHub Pages: Update base path in `vite.config.ts`
-- For Firebase Hosting: Ensure "single-page app" is configured
-
-## Contributing
-
-This is a production-ready application. When making changes:
-1. Follow TypeScript best practices
-2. Maintain component structure and CSS Modules
-3. Update security rules if data models change
-4. Test all functionality before deployment
-
-## License
-
-This project is private and proprietary.
-
-## Support
-
-For setup and deployment issues, refer to:
-- [FIREBASE_SETUP.md](./FIREBASE_SETUP.md) - Firebase configuration
-- [DEPLOYMENT.md](./DEPLOYMENT.md) - Deployment instructions
+The unslop design skill is by Damir Sokolovsky: https://github.com/heydamir/unslop (CC BY 4.0).

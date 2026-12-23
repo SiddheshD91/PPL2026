@@ -1,0 +1,149 @@
+.page {
+  min-height: calc(100vh - 50px);
+  max-width: 1440px;
+  margin: auto;
+  padding: 32px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.eyebrow {
+  font-size: 13px;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+.title {
+  font-size: 32px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.linkButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  font-size: 14px;
+  text-decoration: none;
+}
+.count {
+  font: 14px var(--mono);
+  color: var(--secondary);
+  margin-bottom: 20px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+.playerCard {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  overflow: hidden;
+}
+.photoFrame {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #edf0ed;
+}
+.playerPhoto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.photoFallback {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  color: var(--secondary);
+}
+.photoFallback span {
+  font: 48px var(--mono);
+}
+.photoFallback p {
+  font-size: 14px;
+}
+.playerInfo {
+  padding: 16px;
+}
+.playerName {
+  display: block;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.playerMeta {
+  margin: 8px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: var(--secondary);
+  font: 13px var(--mono);
+}
+.editLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--green);
+  text-underline-offset: 4px;
+}
+.empty {
+  grid-column: 1 / -1;
+  color: var(--secondary);
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+}
+.error {
+  margin-bottom: 16px;
+  color: #923b32;
+}
+@media (max-width: 600px) {
+  .page {
+    padding: 20px 16px;
+  }
+  .title {
+    font-size: 28px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .playerInfo {
+    padding: 12px;
+  }
+  .playerName {
+    font-size: 16px;
+  }
+  .playerMeta {
+    gap: 8px;
+  }
+  .editLink {
+    font-size: 13px;
+  }
+}
+@media (max-width: 360px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
