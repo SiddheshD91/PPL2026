@@ -1,5 +1,13 @@
 # Frontend
 
+## Registration checks
+
+Use Node.js 22.18+ or newer for the native TypeScript unit tests. `npm run test` checks name cleanup and duplicate-error handling. For the browser checks, start the dev server on port 5174, then run `npm run test:browser`. The tests use the installed Edge browser, a 390×650 viewport, and mock all Supabase requests, so no live player records are created.
+
+Set `PPL_TEST_URL` for another local server URL, or `PPL_BROWSER_CHANNEL` to another installed Playwright-supported browser channel. Browser screenshots are saved under the ignored `test-results/` folder.
+
+Before publishing the new registration flow, apply `../backend/supabase/migrations/20261224_registration_guard.sql` in Supabase. The public duplicate lookup must exist before the frontend deploys.
+
 React + TypeScript + Vite. Run `npm run dev` here, or use the forwarding commands in the repository root.
 
 Keep screen markup in `src/pages`, reusable UI in `src/components`, stateful workflows in `src/hooks`, and Supabase access in `src/services`. `src/app/AppRouter.tsx` is the route table. `src/config/routes.ts` defines route paths and link helpers; `src/config/league.ts` defines league branding.

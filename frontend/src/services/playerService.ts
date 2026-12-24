@@ -1,5 +1,10 @@
 import { requireSupabase } from '../config/supabase';
 import type { Player } from '../types';
+import {
+  cleanPlayerName,
+  DUPLICATE_REGISTRATION_MESSAGE,
+  isDuplicateRegistrationError,
+} from '../utils/registration';
 
 type PlayerRow = {
   id: string;
@@ -49,19 +54,32 @@ export const createPlayer = async (
   tshirtSize: number,
   dob: string,
 ) => {
+  const nameToSave = cleanPlayerName(name);
+  const { data: duplicate, error: duplicateCheckError } = await requireSupabase().rpc(
+    'player_registration_exists',
+    { p_name: nameToSave, p_dob: dob },
+  );
+  if (duplicateCheckError) {
+    throw new Error('Registration is temporarily unavailable. Please contact the league admin.');
+  }
+  if (duplicate) throw new Error(DUPLICATE_REGISTRATION_MESSAGE);
+
   const photoUrl = await uploadPhoto(photoFile);
   const id = crypto.randomUUID();
   const { error } = await requireSupabase()
     .from('players')
     .insert({
       id,
-      name,
+      name: nameToSave,
       photo_url: photoUrl,
       tshirt_size: tshirtSize,
       dob,
       age: calculateAge(dob),
     });
-  if (error) throw new Error(error.message);
+  if (error) {
+    if (isDuplicateRegistrationError(error)) throw new Error(DUPLICATE_REGISTRATION_MESSAGE);
+    throw new Error(error.message);
+  }
   return id;
 };
 

@@ -1,5 +1,13 @@
 # Backend
 
+## Registration duplicate guard
+
+Before deploying the updated registration form, run `supabase/migrations/20261224_registration_guard.sql` in the Supabase SQL Editor. It preserves all existing player records, seeds a private registration-key table, and atomically rejects future registrations sharing the same normalized name and DOB. Capitalization and repeated whitespace are ignored; different DOBs remain distinct. Updates and deletions keep the keys in sync.
+
+The public `player_registration_exists` function returns only a boolean, so the frontend can reject duplicates before uploading another photo without exposing player records. A database primary key and trigger enforce the check even for simultaneous requests. Do not manually modify the private key table.
+
+Use `supabase/check_duplicate_registrations.sql` for a read-only report of existing duplicates. No records are automatically deleted or merged. Optional database checks in `supabase/tests/registration_guard.sql` run in a transaction that is rolled back; these require the migration first.
+
 The backend is hosted by Supabase: PostgreSQL, Authentication and Storage. No local backend service or Conda environment is required.
 
 - `supabase/schema.sql`: Initial players/categories schema, table grants, row-level policies and photo bucket.

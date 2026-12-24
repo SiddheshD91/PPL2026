@@ -3,6 +3,7 @@ import type { ChangeEvent, FormEvent } from 'react';
 import { createPlayer } from '../services/playerService';
 import { preparePlayerPhoto } from '../services/photoService';
 import { getErrorMessage } from '../utils/errors';
+import { cleanPlayerName } from '../utils/registration';
 
 export const usePlayerRegistration = () => {
   const [formData, setFormData] = useState({
@@ -14,9 +15,11 @@ export const usePlayerRegistration = () => {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [registeredName, setRegisteredName] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [preparingPhoto, setPreparingPhoto] = useState(false);
   const photoRequest = useRef(0);
+  const submittingRef = useRef(false);
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -83,7 +86,7 @@ export const usePlayerRegistration = () => {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (preparingPhoto || loading) return;
+    if (preparingPhoto || submittingRef.current || success) return;
     setError(null);
     setSuccess(false);
 
@@ -91,6 +94,7 @@ export const usePlayerRegistration = () => {
       return;
     }
 
+    submittingRef.current = true;
     setLoading(true);
     try {
       const size =
@@ -98,6 +102,7 @@ export const usePlayerRegistration = () => {
           ? parseInt(formData.tshirtSize, 10)
           : formData.tshirtSize;
       await createPlayer(formData.name.trim(), formData.photo!, size, formData.dob);
+      setRegisteredName(cleanPlayerName(formData.name));
       setSuccess(true);
       setFormData({
         name: '',
@@ -112,6 +117,7 @@ export const usePlayerRegistration = () => {
     } catch (err) {
       setError(getErrorMessage(err, 'Failed to register player. Please try again.'));
     } finally {
+      submittingRef.current = false;
       setLoading(false);
     }
   };
@@ -121,6 +127,7 @@ export const usePlayerRegistration = () => {
     previewUrl,
     loading,
     success,
+    registeredName,
     error,
     preparingPhoto,
     handleInputChange,

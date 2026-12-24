@@ -13,17 +13,16 @@ const sourceFiles = (directory) =>
   readdirSync(directory).flatMap((name) => {
     const path = join(directory, name);
     if (statSync(path).isDirectory()) return sourceFiles(path);
-    return /\.(tsx?|css)$/.test(name) ? [relative(root, path)] : [];
+    return /\.(tsx?|css|mjs)$/.test(name) ? [relative(root, path)] : [];
   });
 
 const files = [
   ...sourceFiles(join(root, 'src')),
-  ...sourceFiles(join(root, 'tools')).filter((path) => path.endsWith('.mjs')),
+  ...sourceFiles(join(root, 'tools')),
+  ...sourceFiles(join(root, 'tests')),
   ...readdirSync(root).filter((name) => /\.(ts|js|json|html)$/.test(name)),
 ];
 
-// tools contains JavaScript rather than TS/CSS, so include it explicitly.
-files.push('tools/format.mjs');
 const mode = process.argv.includes('--check') ? '--check' : '--write';
 const result = spawnSync(process.execPath, [prettier, mode, ...new Set(files)], {
   cwd: root,

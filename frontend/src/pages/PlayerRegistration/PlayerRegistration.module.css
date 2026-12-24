@@ -228,6 +228,53 @@
   margin-bottom: 20px;
   font-size: 14px;
 }
+.successPanel {
+  min-height: 360px;
+  padding: 24px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  color: var(--secondary);
+  scroll-margin-top: 24px;
+}
+.successIcon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #eef5ef;
+  color: var(--green);
+}
+.successTitle {
+  font-size: clamp(28px, 4vw, 36px);
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--green);
+}
+.successLead {
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.successLead strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.successNotice {
+  width: 100%;
+  padding: 16px;
+  background: #eef5ef;
+  color: var(--green);
+  border-radius: 8px;
+  font-weight: 500;
+}
+.successHelp {
+  font-size: 14px;
+}
 .errorMessage {
   background: #fdf1f0;
   color: #923b32;

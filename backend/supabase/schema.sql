@@ -1,4 +1,5 @@
 create extension if not exists pgcrypto;
+-- After this base schema, run migrations/20261224_registration_guard.sql.
 
 create table if not exists public.players (
   id uuid primary key default gen_random_uuid(),
