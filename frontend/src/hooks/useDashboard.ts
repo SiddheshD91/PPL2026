@@ -146,5 +146,18 @@ export const useDashboard = () => {
     handleRemovePlayerFromCategory,
     handleDeleteCategory,
     handleLogout,
+    handlePlayerDeleted: (playerId: string) => {
+      setPlayers((roster) => roster.filter((player) => player.id !== playerId));
+      setCategories((roster) =>
+        roster.map((category) => ({
+          ...category,
+          players: category.players.filter((id) => id !== playerId),
+        })),
+      );
+      setSelectedPlayer((player) => (player?.id === playerId ? null : player));
+      setSuccess('Player registration deleted');
+      if (successTimer.current) clearTimeout(successTimer.current);
+      successTimer.current = setTimeout(() => setSuccess(null), 3000);
+    },
   };
 };

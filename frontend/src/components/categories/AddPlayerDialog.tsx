@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { addPlayerToCategory } from '../../services/categoryService';
+import { addPlayerToCategory, getAllCategories } from '../../services/categoryService';
+import { getAssignedPlayerIds } from '../../utils/players';
 import { getAllPlayers } from '../../services/playerService';
 import { getErrorMessage } from '../../utils/errors';
 import type { Category, Player } from '../../types';
@@ -17,6 +18,7 @@ const AddPlayerDialog = ({ category, onAdded, onClose }: AddPlayerDialogProps) =
   const searchRef = useRef<HTMLInputElement>(null);
   const savingRef = useRef(false);
   const [players, setPlayers] = useState<Player[]>([]);
+  const [assignedPlayerIds, setAssignedPlayerIds] = useState<Set<string>>(new Set());
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [savingId, setSavingId] = useState<string | null>(null);
@@ -27,9 +29,12 @@ const AddPlayerDialog = ({ category, onAdded, onClose }: AddPlayerDialogProps) =
     dialog?.showModal();
     searchRef.current?.focus();
     let active = true;
-    void getAllPlayers()
-      .then((data) => {
-        if (active) setPlayers(data);
+    void Promise.all([getAllPlayers(), getAllCategories()])
+      .then(([data, categories]) => {
+        if (active) {
+          setPlayers(data);
+          setAssignedPlayerIds(getAssignedPlayerIds(categories));
+        }
       })
       .catch((err: unknown) => {
         if (active) setError(getErrorMessage(err, 'Unable to load players'));
@@ -46,7 +51,9 @@ const AddPlayerDialog = ({ category, onAdded, onClose }: AddPlayerDialogProps) =
   const term = search.trim().toLowerCase();
   const availablePlayers = players.filter(
     (player) =>
-      !category.players.includes(player.id) && (!term || player.name.toLowerCase().includes(term)),
+      !assignedPlayerIds.has(player.id) &&
+      !category.players.includes(player.id) &&
+      (!term || player.name.toLowerCase().includes(term)),
   );
 
   const close = () => {
@@ -134,7 +141,7 @@ const AddPlayerDialog = ({ category, onAdded, onClose }: AddPlayerDialogProps) =
           </p>
         ) : availablePlayers.length === 0 ? (
           <p className={styles.message}>
-            {term ? 'No matching players' : 'All registered players are already in this category'}
+            {term ? 'No matching unassigned players' : 'No unassigned players available'}
           </p>
         ) : (
           availablePlayers.map((player) => (

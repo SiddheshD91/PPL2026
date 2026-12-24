@@ -7,6 +7,7 @@ import styles from './CategoryCard.module.css';
 interface CategoryCardProps {
   category: Category;
   players: Player[];
+  assignedPlayerIds: ReadonlySet<string>;
   onAddPlayer: (categoryId: string, playerId: string) => void;
   onRemovePlayer: (categoryId: string, playerId: string) => void;
   onDeleteCategory: (categoryId: string) => void;
@@ -15,6 +16,7 @@ interface CategoryCardProps {
 const CategoryCard = ({
   category,
   players,
+  assignedPlayerIds,
   onAddPlayer,
   onRemovePlayer,
   onDeleteCategory,
@@ -27,7 +29,7 @@ const CategoryCard = ({
     .map((playerId) => playerMap.get(playerId))
     .filter((player): player is Player => Boolean(player));
 
-  const availablePlayers = players.filter((p) => !category.players.includes(p.id));
+  const availablePlayers = players.filter((p) => !assignedPlayerIds.has(p.id));
 
   const filteredAvailablePlayers = availablePlayers.filter((player) =>
     player.name.toLowerCase().includes(searchTerm.toLowerCase()),

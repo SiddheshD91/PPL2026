@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
+import DeletePlayerButton from '../../components/players/DeletePlayerButton';
+import { ROUTES } from '../../config/routes';
 import { getPlayerById } from '../../services/playerService';
 import { getErrorMessage } from '../../utils/errors';
 import type { Player } from '../../types';
@@ -7,6 +9,7 @@ import styles from './PlayerDetailPage.module.css';
 
 const PlayerDetailPage = () => {
   const { playerId } = useParams();
+  const navigate = useNavigate();
   const [player, setPlayer] = useState<Player | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -60,9 +63,22 @@ const PlayerDetailPage = () => {
           </div>
           <div className={styles.info}>
             <div className={styles.row}>
+              <span>Date of birth:</span>
+              <strong>{player.dob}</strong>
+            </div>
+            <div className={styles.row}>
+              <span>Registered:</span>
+              <strong>{player.createdAt.toLocaleDateString()}</strong>
+            </div>
+            <div className={styles.row}>
               <span>T-shirt Size:</span>
               <strong>{player.tshirtSize}</strong>
             </div>
+            <DeletePlayerButton
+              key={player.id}
+              player={player}
+              onDeleted={() => navigate(ROUTES.dashboard, { replace: true })}
+            />
           </div>
         </div>
       </div>

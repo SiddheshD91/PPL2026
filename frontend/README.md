@@ -1,6 +1,10 @@
 # Frontend
 
+`/admin/players` lists registrations with search, pagination, a duplicate-name/DOB filter, category links, and confirmed delete controls. Access it through All players in the dashboard header. `npm run test:players` covers the list and category popup with mocked API responses; use the local server on port 5174.
+
 ## Registration checks
+
+With the local server running on port 5174, `npm run test:delete` checks the Delete player confirmation, successful callback, and error/retry behavior using mocked Supabase requests. It never deletes live player records.
 
 Use Node.js 22.18+ or newer for the native TypeScript unit tests. `npm run test` checks name cleanup and duplicate-error handling. For the browser checks, start the dev server on port 5174, then run `npm run test:browser`. The tests use the installed Edge browser, a 390×650 viewport, and mock all Supabase requests, so no live player records are created.
 

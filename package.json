@@ -9,6 +9,8 @@
     "lint": "npm --prefix frontend run lint",
     "test": "npm --prefix frontend run test",
     "test:browser": "npm --prefix frontend run test:browser",
+    "test:delete": "npm --prefix frontend run test:delete",
+    "test:players": "npm --prefix frontend run test:players",
     "format": "npm --prefix frontend run format",
     "format:check": "npm --prefix frontend run format:check",
     "preview": "npm --prefix frontend run preview",

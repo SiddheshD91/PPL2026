@@ -62,6 +62,7 @@ These commands forward to the frontend package. You can also run them inside `fr
 - `/admin/login`: Admin sign in
 - `/admin/home`: League artwork and dashboard link
 - `/admin/dashboard`: Player search and category management
+- `/admin/players`: All registrations, duplicate filter and delete controls
 - `/admin/categories/:categoryId`: Dynamic category roster with player photos
 - `/admin/players/:playerId`: Player details
 - `/admin/players/:playerId/edit`: Edit a player or photo

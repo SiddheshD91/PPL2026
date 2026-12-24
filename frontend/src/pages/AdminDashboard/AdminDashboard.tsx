@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import { LEAGUE } from '../../config/league';
 import { ROUTES, editPlayerPath, playerPath } from '../../config/routes';
 import CategoryCard from '../../components/categories/CategoryCard';
+import DeletePlayerButton from '../../components/players/DeletePlayerButton';
 import { useDashboard } from '../../hooks/useDashboard';
+import { getAssignedPlayerIds } from '../../utils/players';
 import styles from './AdminDashboard.module.css';
 
 const AdminDashboard = () => {
@@ -28,6 +30,7 @@ const AdminDashboard = () => {
     handleRemovePlayerFromCategory,
     handleDeleteCategory,
     handleLogout,
+    handlePlayerDeleted,
   } = useDashboard();
 
   const activeCategoryId = categories.some((category) => category.id === selectedCategoryId)
@@ -36,6 +39,7 @@ const AdminDashboard = () => {
   const visibleCategories = activeCategoryId
     ? categories.filter((category) => category.id === activeCategoryId)
     : categories;
+  const assignedPlayerIds = getAssignedPlayerIds(categories);
 
   if (loading) {
     return (
@@ -58,9 +62,14 @@ const AdminDashboard = () => {
           </Link>
           <span className={styles.headerContext}>Auction preparation</span>
         </div>
-        <button onClick={handleLogout} className={styles.logoutButton}>
-          Sign out
-        </button>
+        <div className={styles.headerActions}>
+          <Link to={ROUTES.players} className={styles.linkButton}>
+            All players
+          </Link>
+          <button onClick={handleLogout} className={styles.logoutButton}>
+            Sign out
+          </button>
+        </div>
       </header>
 
       {error && (
@@ -191,6 +200,11 @@ const AdminDashboard = () => {
                     <Link to={editPlayerPath(selectedPlayer.id)} className={styles.primaryButton}>
                       Edit
                     </Link>
+                    <DeletePlayerButton
+                      key={selectedPlayer.id}
+                      player={selectedPlayer}
+                      onDeleted={handlePlayerDeleted}
+                    />
                   </div>
                 </div>
               </div>
@@ -245,6 +259,7 @@ const AdminDashboard = () => {
                     key={category.id}
                     category={category}
                     players={players}
+                    assignedPlayerIds={assignedPlayerIds}
                     onAddPlayer={handleAddPlayerToCategory}
                     onRemovePlayer={handleRemovePlayerFromCategory}
                     onDeleteCategory={handleDeleteCategory}

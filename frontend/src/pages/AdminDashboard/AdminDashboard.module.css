@@ -50,6 +50,11 @@
   align-items: center;
   gap: 24px;
 }
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 .wordmark {
   font-size: 24px;
   font-weight: 600;

@@ -4,6 +4,7 @@ export const ROUTES = {
   login: '/admin/login',
   home: '/admin/home',
   dashboard: '/admin/dashboard',
+  players: '/admin/players',
   player: '/admin/players/:playerId',
   editPlayer: '/admin/players/:playerId/edit',
   category: '/admin/categories/:categoryId',

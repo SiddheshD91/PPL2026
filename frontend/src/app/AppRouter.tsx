@@ -8,6 +8,7 @@ const PlayerRegistration = lazy(() => import('../pages/PlayerRegistration/Player
 const AdminLogin = lazy(() => import('../pages/AdminLogin/AdminLogin'));
 const AdminHome = lazy(() => import('../pages/AdminHome/AdminHome'));
 const AdminDashboard = lazy(() => import('../pages/AdminDashboard/AdminDashboard'));
+const PlayersListPage = lazy(() => import('../pages/PlayersListPage/PlayersListPage'));
 const PlayerDetailPage = lazy(() => import('../pages/PlayerDetailPage/PlayerDetailPage'));
 const CategoryDetailPage = lazy(() => import('../pages/CategoryDetailPage/CategoryDetailPage'));
 const PlayerEditPage = lazy(() => import('../pages/PlayerEditPage/PlayerEditPage'));
@@ -35,6 +36,7 @@ const AppRouter = () => (
           <Route path={ROUTES.admin} element={<Navigate to={ROUTES.home} replace />} />
           <Route path={ROUTES.home} element={<AdminHome />} />
           <Route path={ROUTES.dashboard} element={<AdminDashboard />} />
+          <Route path={ROUTES.players} element={<PlayersListPage />} />
           <Route path={ROUTES.player} element={<PlayerDetailPage />} />
           <Route path={ROUTES.editPlayer} element={<PlayerEditPage />} />
           <Route path={ROUTES.category} element={<CategoryDetailPage />} />

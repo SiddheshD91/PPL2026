@@ -130,3 +130,16 @@ export const getPlayersByIds = async (ids: string[]): Promise<Player[]> => {
   const players = new Map((data as PlayerRow[]).map((row) => [row.id, toPlayer(row)]));
   return ids.map((id) => players.get(id)).filter((player): player is Player => Boolean(player));
 };
+
+export const deletePlayer = async (playerId: string): Promise<void> => {
+  const { error } = await requireSupabase().rpc('delete_player_registration', {
+    p_player_id: playerId,
+  });
+  if (error) {
+    if (error.code === 'PGRST202')
+      throw new Error(
+        'Player deletion is not enabled yet. Apply the delete-player database migration first.',
+      );
+    throw new Error(error.message);
+  }
+};

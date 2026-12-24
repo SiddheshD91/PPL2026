@@ -44,6 +44,15 @@ const changePlayers = async (categoryId: string, playerId: string, add: boolean)
   if (add && category.players.length >= 8)
     throw new Error('Category already has maximum 8 players');
   if (add && category.players.includes(playerId)) throw new Error('Player already in category');
+  if (add) {
+    const assignedCategory = (await getAllCategories()).find(
+      (entry) => entry.id !== categoryId && entry.players.includes(playerId),
+    );
+    if (assignedCategory)
+      throw new Error(
+        `Player is already assigned to ${assignedCategory.name}. Remove them there first.`,
+      );
+  }
   const players = add
     ? [...category.players, playerId]
     : category.players.filter((id) => id !== playerId);

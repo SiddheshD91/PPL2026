@@ -1,0 +1,33 @@
+.control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #ead8d5;
+  border-radius: 8px;
+  background: #fff7f6;
+  color: #923b32;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.button:hover:not(:disabled) {
+  background: #fbe9e6;
+}
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.error {
+  color: #923b32;
+  font-size: 13px;
+  max-width: 320px;
+}
