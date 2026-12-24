@@ -14,6 +14,27 @@
   font-size: 32px;
   font-weight: 500;
 }
+.headerActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.downloadLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--green);
+  color: white;
+  font-size: 14px;
+  text-decoration: none;
+}
+.downloadLink:hover {
+  background: var(--green-hover);
+}
 .eyebrow {
   color: var(--green);
   font-size: 13px;

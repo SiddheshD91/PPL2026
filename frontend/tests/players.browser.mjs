@@ -145,7 +145,24 @@ try {
     await page.getByRole('searchbox').fill(playerId(1));
     await page.waitForFunction(() => document.querySelectorAll('article').length === 1);
     assert.equal(state.players.length, 13);
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('link', { name: 'Download names (CSV)', exact: true }).click(),
+    ]);
+    assert.equal(download.suggestedFilename(), 'PPL-2027-registered-players.csv');
+    const stream = await download.createReadStream();
+    const chunks = [];
+    for await (const chunk of stream) chunks.push(chunk);
+    const csv = Buffer.concat(chunks).toString('utf8');
+    assert.ok(csv.startsWith('\uFEFFName\r\n'));
+    assert.equal(
+      csv.trim().split('\r\n').length,
+      14,
+      'Export must include all 13 players despite the active one-player search',
+    );
+    assert.ok(!csv.includes('1990-01-01'), 'Names-only export must not include DOBs');
     console.log('PASS: all-players pagination, duplicate filter, deletion and ID search');
+    console.log('PASS: download all player names while search is filtered');
     await context.close();
   }
   for (const scenario of ['add-unassigned', 'late-assignment']) {

@@ -3,6 +3,7 @@ import DeletePlayerButton from '../../components/players/DeletePlayerButton';
 import { ROUTES, categoryPath, editPlayerPath, playerPath } from '../../config/routes';
 import { LEAGUE } from '../../config/league';
 import { usePlayersList } from '../../hooks/usePlayersList';
+import { buildPlayerNamesCsv } from '../../utils/playerNamesCsv';
 import styles from './PlayersListPage.module.css';
 
 const PlayersListPage = () => {
@@ -32,9 +33,21 @@ const PlayersListPage = () => {
           <p className={styles.eyebrow}>{LEAGUE.title} / Player management</p>
           <h1>All players</h1>
         </div>
-        <Link to={ROUTES.dashboard} className={styles.button}>
-          Back to dashboard
-        </Link>
+        <div className={styles.headerActions}>
+          {!loading && !error && players.length > 0 && (
+            <a
+              className={styles.downloadLink}
+              href={`data:text/csv;charset=utf-8,${encodeURIComponent(buildPlayerNamesCsv(players))}`}
+              download={`${LEAGUE.name}-${LEAGUE.year}-registered-players.csv`}
+              title="Download names of all registered players"
+            >
+              Download names (CSV)
+            </a>
+          )}
+          <Link to={ROUTES.dashboard} className={styles.button}>
+            Back to dashboard
+          </Link>
+        </div>
       </header>
       <section className={styles.toolbar} aria-label="Filter players">
         <input
